@@ -1,10 +1,14 @@
 import uuid
+import json
+from pathlib import Path
 from models.player import Player
 from models.round import Round
 
 
 class Tournament:
     """A chess tournament with a location, dates, rounds and registered players."""
+
+    DATA_FILE = Path("data/tournaments.json")
 
     def __init__(
             self, name, location, start_date, end_date,
@@ -44,6 +48,51 @@ class Tournament:
             "description": self.description, "players": players_ids, "rounds": rounds_data,
         }
 
+    @classmethod
+    def from_dict(cls, data):
+        """Create a tournament from a dictionary."""
+        tournament_create = cls(
+            data["name"], data["location"], data["start_date"], data["end_date"],
+            data["number_of_rounds"], data["description"], data["id"]
+        )
+        tournament_create.current_round_number = data["current_round_number"]
+        for players_ids in data["players"]:
+                    player = Player.get_by_id(players_ids)
+                    tournament_create.add_player(player)
+        for round_data in data["rounds"]:
+                    round_ = Round.from_dict(round_data)
+                    tournament_create.add_round(round_)
+        return tournament_create
+
+    @classmethod
+    def load_all(cls):
+        """Return the list stored in the file, or an empty list."""
+        if not cls.DATA_FILE.exists():
+            return []
+        with open(cls.DATA_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+
+    def save(self):
+        """Save tournaments to the JSON file."""
+        liste = self.load_all()
+        for index, item in enumerate(liste):
+            if item["id"] == self.id:
+                liste[index] = self.to_dict()
+                break
+        else:
+            liste.append(self.to_dict())
+        self.DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+        with open(self.DATA_FILE, "w", encoding="utf-8") as f:
+            json.dump(liste, f, indent=4, ensure_ascii=False)
+
+    @classmethod
+    def get_by_id(cls, tournament_id):
+        """Return the round with this id, or None."""
+        for item in cls.load_all():
+            if item["id"] == tournament_id:
+                return cls.from_dict(item)
+        return None
+
 
 if __name__ == "__main__":
     p1 = Player("Carlsen", "Magnus", "30/11/1990", "AB12345")
@@ -52,6 +101,14 @@ if __name__ == "__main__":
     t.add_player(p1)
     t.add_player(p2)
     t.add_round(Round("Round 1"))
-    print(len(t.players))
-    print(len(t.rounds))
-    print(t.to_dict())
+    #print(len(t.players))
+    #print(len(t.rounds))
+    #print(t.to_dict())
+    p1.save()
+    p2.save()
+    t.save()
+    t.save()
+    retrouve = Tournament.get_by_id(t.id)
+    print(len(retrouve.players))
+    copie = Tournament.from_dict(t.to_dict())
+    print(copie.id == t.id, len(copie.players), len(copie.rounds))
