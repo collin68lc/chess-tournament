@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from models.player import Player
 from models.round import Round
+from models.match import Match
 
 
 class Tournament:
@@ -93,6 +94,16 @@ class Tournament:
                 return cls.from_dict(item)
         return None
 
+    def get_score(self, player):
+        """Return the total points of a player in this tournament."""
+        total = 0
+        for round_ in self.rounds:
+             for match in round_.matches:
+                  for result in match.match_result:
+                       if result[0].id == player.id:
+                            total += result[1]
+        return total
+
 
 if __name__ == "__main__":
     p1 = Player("Carlsen", "Magnus", "30/11/1990", "AB12345")
@@ -112,3 +123,9 @@ if __name__ == "__main__":
     print(len(retrouve.players))
     copie = Tournament.from_dict(t.to_dict())
     print(copie.id == t.id, len(copie.players), len(copie.rounds))
+    m = Match(p1, p2)
+    m.set_winner(p1)
+    r = Round("Round 1")
+    r.add_match(m)
+    t.add_round(r)
+    print(t.get_score(p1), t.get_score(p2))    # 1 0
