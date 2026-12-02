@@ -13,7 +13,7 @@ class Tournament:
 
     def __init__(
             self, name, location, start_date, end_date,
-              number_of_rounds=4, description="", tournament_id=None
+            number_of_rounds=4, description="", tournament_id=None
             ):
         self.name = name
         self.location = location
@@ -57,12 +57,12 @@ class Tournament:
             data["number_of_rounds"], data["description"], data["id"]
         )
         tournament_create.current_round_number = data["current_round_number"]
-        for players_ids in data["players"]:
-                    player = Player.get_by_id(players_ids)
-                    tournament_create.add_player(player)
+        for players_id in data["players"]:
+            player = Player.get_by_id(players_id)
+            tournament_create.add_player(player)
         for round_data in data["rounds"]:
-                    round_ = Round.from_dict(round_data)
-                    tournament_create.add_round(round_)
+            round_ = Round.from_dict(round_data)
+            tournament_create.add_round(round_)
         return tournament_create
 
     @classmethod
@@ -98,10 +98,10 @@ class Tournament:
         """Return the total points of a player in this tournament."""
         total = 0
         for round_ in self.rounds:
-             for match in round_.matches:
-                  for result in match.match_result:
-                       if result[0].id == player.id:
-                            total += result[1]
+            for match in round_.matches:
+                for result in match.match_result:
+                    if result[0].id == player.id:
+                        total += result[1]
         return total
 
 
@@ -112,9 +112,9 @@ if __name__ == "__main__":
     t.add_player(p1)
     t.add_player(p2)
     t.add_round(Round("Round 1"))
-    #print(len(t.players))
-    #print(len(t.rounds))
-    #print(t.to_dict())
+    # print(len(t.players))
+    # print(len(t.rounds))
+    # print(t.to_dict())
     p1.save()
     p2.save()
     t.save()
