@@ -88,7 +88,7 @@ class Tournament:
 
     @classmethod
     def get_by_id(cls, tournament_id):
-        """Return the round with this id, or None."""
+        """Return the tournament with this id, or None."""
         for item in cls.load_all():
             if item["id"] == tournament_id:
                 return cls.from_dict(item)
@@ -104,6 +104,16 @@ class Tournament:
                         total += result[1]
         return total
 
+    def get_played_pairs(self):
+        """Return the set of pairs of player ids that already met."""
+        already_played = set()
+        for round_ in self.rounds:
+            for match in round_.matches:
+                player_1 = match.match_result[0][0]
+                player_2 = match.match_result[1][0]
+                already_played.add(frozenset((player_1.id, player_2.id)))
+        return already_played
+
 
 if __name__ == "__main__":
     p1 = Player("Carlsen", "Magnus", "30/11/1990", "AB12345")
@@ -112,9 +122,6 @@ if __name__ == "__main__":
     t.add_player(p1)
     t.add_player(p2)
     t.add_round(Round("Round 1"))
-    # print(len(t.players))
-    # print(len(t.rounds))
-    # print(t.to_dict())
     p1.save()
     p2.save()
     t.save()
@@ -129,3 +136,4 @@ if __name__ == "__main__":
     r.add_match(m)
     t.add_round(r)
     print(t.get_score(p1), t.get_score(p2))    # 1 0
+    print(t.get_played_pairs() == {frozenset((p1.id, p2.id))})    # True
