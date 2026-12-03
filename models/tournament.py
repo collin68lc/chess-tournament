@@ -1,5 +1,6 @@
 import uuid
 import json
+import random
 from pathlib import Path
 from models.player import Player
 from models.round import Round
@@ -114,6 +115,12 @@ class Tournament:
                 already_played.add(frozenset((player_1.id, player_2.id)))
         return already_played
 
+    def get_sorted_players(self):
+        """Return a copy of the players, shuffled then sorted by score."""
+        copy = list(self.players)
+        random.shuffle(copy)
+        return sorted(copy, key=lambda player: self.get_score(player), reverse=True)
+
 
 if __name__ == "__main__":
     p1 = Player("Carlsen", "Magnus", "30/11/1990", "AB12345")
@@ -137,3 +144,4 @@ if __name__ == "__main__":
     t.add_round(r)
     print(t.get_score(p1), t.get_score(p2))    # 1 0
     print(t.get_played_pairs() == {frozenset((p1.id, p2.id))})    # True
+    print([str(p) for p in t.get_sorted_players()])
