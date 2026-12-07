@@ -10,12 +10,12 @@ from models.match import Match
 class Tournament:
     """A chess tournament with a location, dates, rounds and registered players."""
 
-    DATA_FILE = Path("data/tournaments.json")
+    DATA_FILE = Path("data/tournaments/tournaments.json")
 
     def __init__(
             self, name, location, start_date, end_date,
             number_of_rounds=4, description="", tournament_id=None
-            ):
+    ):
         self.name = name
         self.location = location
         self.start_date = start_date
@@ -76,16 +76,16 @@ class Tournament:
 
     def save(self):
         """Save tournaments to the JSON file."""
-        liste = self.load_all()
-        for index, item in enumerate(liste):
+        tournaments = self.load_all()
+        for index, item in enumerate(tournaments):
             if item["id"] == self.id:
-                liste[index] = self.to_dict()
+                tournaments[index] = self.to_dict()
                 break
         else:
-            liste.append(self.to_dict())
+            tournaments.append(self.to_dict())
         self.DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
         with open(self.DATA_FILE, "w", encoding="utf-8") as f:
-            json.dump(liste, f, indent=4, ensure_ascii=False)
+            json.dump(tournaments, f, indent=4, ensure_ascii=False)
 
     @classmethod
     def get_by_id(cls, tournament_id):
@@ -122,14 +122,14 @@ class Tournament:
         return sorted(copy, key=lambda player: self.get_score(player), reverse=True)
 
     def find_opponent(self, player, others, already_played):
-        """Return the first team that this team has not met yet, or None."""
+        """Return the first player that this player has not met yet, or None."""
         for other in others:
             if frozenset((player.id, other.id)) not in already_played:
                 return other
         return None
 
     def make_pairs(self, players, already_played):
-        """Make a pair of partner who have not already play together."""
+        """Return pairs of players, avoiding pairs that already met."""
         remaining = list(players)
         teams = []
         while remaining:
@@ -140,6 +140,16 @@ class Tournament:
             remaining.remove(partner)
             teams.append((first, partner))
         return teams
+
+    def create_next_round(self):
+        """Create the next round with the players and return it."""
+        pairs = self.make_pairs(self.get_sorted_players(), self.get_played_pairs())
+        round_ = Round("Round " + str(len(self.rounds) + 1))
+        for player_1, player_2 in pairs:
+            round_.add_match(Match(player_1, player_2))
+        self.add_round(round_)
+        self.current_round_number += 1
+        return round_
 
 
 if __name__ == "__main__":
@@ -167,3 +177,5 @@ if __name__ == "__main__":
     print([str(p) for p in t.get_sorted_players()])
     pairs = t.make_pairs(t.get_sorted_players(), t.get_played_pairs())
     print([(str(a), str(b)) for a, b in pairs])
+    new_round = t.create_next_round()
+    print(new_round.name, len(new_round.matches), t.current_round_number)
