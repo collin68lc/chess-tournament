@@ -121,6 +121,26 @@ class Tournament:
         random.shuffle(copy)
         return sorted(copy, key=lambda player: self.get_score(player), reverse=True)
 
+    def find_opponent(self, player, others, already_played):
+        """Return the first team that this team has not met yet, or None."""
+        for other in others:
+            if frozenset((player.id, other.id)) not in already_played:
+                return other
+        return None
+
+    def make_pairs(self, players, already_played):
+        """Make a pair of partner who have not already play together."""
+        remaining = list(players)
+        teams = []
+        while remaining:
+            first = remaining.pop(0)
+            partner = self.find_opponent(first, remaining, already_played)
+            if partner is None:
+                partner = remaining[0]
+            remaining.remove(partner)
+            teams.append((first, partner))
+        return teams
+
 
 if __name__ == "__main__":
     p1 = Player("Carlsen", "Magnus", "30/11/1990", "AB12345")
@@ -145,3 +165,5 @@ if __name__ == "__main__":
     print(t.get_score(p1), t.get_score(p2))    # 1 0
     print(t.get_played_pairs() == {frozenset((p1.id, p2.id))})    # True
     print([str(p) for p in t.get_sorted_players()])
+    pairs = t.make_pairs(t.get_sorted_players(), t.get_played_pairs())
+    print([(str(a), str(b)) for a, b in pairs])
