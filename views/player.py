@@ -17,7 +17,7 @@ class PlayerView:
         """Ask the player's data and return them in a dictionary."""
         first_name = input("Prénom : ")
         last_name = input("Nom : ")
-        birth_date = input("Date de naissance (jj/mm/aaaa) : ")
+        birth_date = input("Date de naissance (JJ/MM/AAAA) : ")
         national_id = input("Identifiant national : ")
         return {
             "first_name": first_name, "last_name": last_name,

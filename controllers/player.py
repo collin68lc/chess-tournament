@@ -36,7 +36,9 @@ class PlayerController:
             else:
                 self.view.show_message("Choix invalide.")
 
+
+
 if __name__ == "__main__":
-    controller = PlayerController()
-    #controller.create_player()
-    controller.run()
+    p1 = Player("Carlsen", "Magnus", "30/11/1990", "AB12345")
+    p2 = Player("Petit", "Maurice", "24/08/1994", "AB56789")
+
