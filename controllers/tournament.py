@@ -1,10 +1,25 @@
-from models.player import Player
-from models.match import Match
+from models.tournament import Tournament
+from views.tournament import TournamentView
 
 
-class Tournamentcontroller:
+class TournamentController:
+    """Functionality of tournament menu."""
 
-    def choice_the_winner(match, choice):
+    def __init__(self):
+        self.view = TournamentView()
+
+    def create_tournament(self):
+        """Ask the data, create the tournament and save it."""
+        data = self.view.ask_new_tournament()
+        tournament = Tournament(
+            data["name"], data["location"],
+            data["start_date"], data["end_date"],
+            description=data["description"],
+        )
+        tournament.save()
+        self.view.show_message("Tournoi créé.")
+
+    def choice_the_winner(self, match, choice):
         """Return the winning player for a choice ("1", "2", or "0" for a draw)."""
         if choice == "1":
             return match.match_result[0][0]
@@ -16,13 +31,5 @@ class Tournamentcontroller:
 
 
 if __name__ == "__main__":
-    p1 = Player("Carlsen", "Magnus", "30/11/1990", "AB12345")
-    p2 = Player("Petit", "Maurice", "24/08/1994", "AB56789")
-    m = Match(p1, p2)
-    print(choice_the_winner(m, "1"))    # Carlsen Magnus (AB12345)
-    print(choice_the_winner(m, "2"))    # Petit Maurice (AB56789)
-    print(choice_the_winner(m, "0"))    # None
-    try:
-        choice_the_winner(m, "5")
-    except ValueError as error:
-        print(error)                    # Choix invalide.
+    controller = TournamentController()
+    controller.create_tournament()
