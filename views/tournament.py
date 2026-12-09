@@ -24,8 +24,22 @@ class TournamentView:
             "description": description,
         }
 
+    def ask_choice(self, items):
+        """Display a numbered list and return the item chosen."""
+        for number, item in enumerate(items, start=1):
+            print(f"{number} - {item}")
+        while True:
+            answer = input("Votre choix : ")
+            try:
+                number = int(answer)
+            except ValueError:
+                print("Ce choix n'existe pas : tapez un nombre.")
+                continue
+            if 1 <= number <= len(items):
+                return items[number - 1]
+            print("Ce choix n'existe pas.")
+
 
 if __name__ == "__main__":
     view = TournamentView()
-    data = view.ask_new_tournament()
-    print(data)
+    print(view.ask_choice(["Anna", "Ben", "Chloé"]))
