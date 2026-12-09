@@ -29,7 +29,18 @@ class TournamentController:
             return None
         raise ValueError("Choix invalide.")
 
+    def run(self):
+        """Display the tournament menu until the user goes back."""
+        while True:
+            choice = self.view.show_menu_tournament()
+            if choice == "1":
+                self.create_tournament()
+            elif choice == "2":
+                return
+            else:
+                self.view.show_message("Choix invalide.")
+
 
 if __name__ == "__main__":
     controller = TournamentController()
-    controller.create_tournament()
+    controller.run()

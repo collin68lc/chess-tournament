@@ -1,5 +1,11 @@
 class TournamentView:
-    """Display the tournament menus and messages and read the informations input."""
+    """Display the tournament menus and messages and read the information input."""
+
+    def show_menu_tournament(self):
+        """Display the different choices in tournament menu."""
+        print("1 - Créer un nouveau tournoi")
+        print("2 - Retour")
+        return input("Votre choix : ")
 
     def show_message(self, message):
         """Display a message to the user."""

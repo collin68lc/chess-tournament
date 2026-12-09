@@ -46,8 +46,10 @@ class Tournament:
         return {
             "id": self.id, "name": self.name, "location": self.location,
             "start_date": self.start_date, "end_date": self.end_date,
-            "number_of_rounds": self.number_of_rounds, "current_round_number": self.current_round_number,
-            "description": self.description, "players": players_ids, "rounds": rounds_data,
+            "number_of_rounds": self.number_of_rounds, 
+            "current_round_number": self.current_round_number,
+            "description": self.description, "players": players_ids, 
+            "rounds": rounds_data,
         }
 
     @classmethod
