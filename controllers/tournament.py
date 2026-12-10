@@ -1,6 +1,6 @@
 from models.tournament import Tournament
 from views.tournament import TournamentView
-
+from models.player import Player
 
 class TournamentController:
     """Functionality of tournament menu."""
@@ -36,9 +36,30 @@ class TournamentController:
             if choice == "1":
                 self.create_tournament()
             elif choice == "2":
+                self.register_player()
+            elif choice == "3":
                 return
             else:
                 self.view.show_message("Choix invalide.")
+
+    def register_player(self):
+        """Choose a tournament, then choose a player, and register him."""
+        tournaments = Tournament.get_all()
+        if not tournaments:
+            self.view.show_message("Aucun tournoi.")
+            return
+        tournament = self.view.ask_choice(tournaments)
+        players = Player.get_all()
+        if not players:
+            self.view.show_message("Aucun joueur.")
+            return
+        player = self.view.ask_choice(players)
+        if player.id in [p.id for p in tournament.players]:
+            self.view.show_message("Déjà inscrit.")
+            return
+        tournament.add_player(player)
+        tournament.save()
+        self.view.show_message("Joueur inscrit.")
 
 
 if __name__ == "__main__":

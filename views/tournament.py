@@ -4,7 +4,8 @@ class TournamentView:
     def show_menu_tournament(self):
         """Display the different choices in tournament menu."""
         print("1 - Créer un nouveau tournoi")
-        print("2 - Retour")
+        print("2 - Inscrire un joueur")
+        print("3 - Retour")
         return input("Votre choix : ")
 
     def show_message(self, message):
