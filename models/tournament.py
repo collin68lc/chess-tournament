@@ -46,9 +46,9 @@ class Tournament:
         return {
             "id": self.id, "name": self.name, "location": self.location,
             "start_date": self.start_date, "end_date": self.end_date,
-            "number_of_rounds": self.number_of_rounds, 
+            "number_of_rounds": self.number_of_rounds,
             "current_round_number": self.current_round_number,
-            "description": self.description, "players": players_ids, 
+            "description": self.description, "players": players_ids,
             "rounds": rounds_data,
         }
 
@@ -133,15 +133,15 @@ class Tournament:
     def make_pairs(self, players, already_played):
         """Return pairs of players, avoiding pairs that already met."""
         remaining = list(players)
-        teams = []
+        pairs = []
         while remaining:
             first = remaining.pop(0)
             partner = self.find_opponent(first, remaining, already_played)
             if partner is None:
                 partner = remaining[0]
             remaining.remove(partner)
-            teams.append((first, partner))
-        return teams
+            pairs.append((first, partner))
+        return pairs
 
     def create_next_round(self):
         """Create the next round with the players and return it."""
@@ -153,6 +153,18 @@ class Tournament:
         self.current_round_number += 1
         return round_
 
+    @classmethod
+    def get_all(cls):
+        """Return all tournaments as object."""
+        objects = []
+        for data in cls.load_all():
+            objects.append(cls.from_dict(data))
+        return objects
+
+    def __str__(self):
+        """Return the tournament name and place."""
+        return f"{self.name} ({self.location}) ({self.start_date})"
+
 
 if __name__ == "__main__":
     p1 = Player("Carlsen", "Magnus", "30/11/1990", "AB12345")
@@ -163,7 +175,6 @@ if __name__ == "__main__":
     t.add_round(Round("Round 1"))
     p1.save()
     p2.save()
-    t.save()
     t.save()
     retrouve = Tournament.get_by_id(t.id)
     print(len(retrouve.players))
@@ -181,3 +192,6 @@ if __name__ == "__main__":
     print([(str(a), str(b)) for a, b in pairs])
     new_round = t.create_next_round()
     print(new_round.name, len(new_round.matches), t.current_round_number)
+    print([t.name for t in Tournament.get_all()])
+    print([str(p) for p in Player.get_all()])
+    print([str(t) for t in Tournament.get_all()])

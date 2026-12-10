@@ -83,6 +83,14 @@ class Player:
                 return cls.from_dict(item)
         return None
 
+    @classmethod
+    def get_all(cls):
+        """Return all players as objects."""
+        players = []
+        for data in cls.load_all():
+            players.append(cls.from_dict(data))
+        return players
+
 
 if __name__ == "__main__":
     p = Player("Carlsen", "Magnus", "30/11/1990", "AB12345")
