@@ -61,7 +61,6 @@ class Player:
         else:
             liste.append(self.to_dict())
         self.DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
-
         with open(self.DATA_FILE, "w", encoding="utf-8") as f:
             json.dump(liste, f, indent=4, ensure_ascii=False)
 
@@ -91,9 +90,15 @@ class Player:
             players.append(cls.from_dict(data))
         return players
 
+    @classmethod
+    def get_all_sorted(cls):
+        """Return all the players sorted by last name, then first name."""
+        return sorted(cls.get_all(), key=lambda p: (p.last_name, p.first_name))
+
 
 if __name__ == "__main__":
     p = Player("Carlsen", "Magnus", "30/11/1990", "AB12345")
     p.save()
     print(Player.get_by_national_id("AB12345"))
     print(Player.get_by_national_id("ZZ99999"))
+    print([str(p) for p in Player.get_all_sorted()])
