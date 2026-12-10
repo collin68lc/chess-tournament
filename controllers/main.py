@@ -1,7 +1,7 @@
 from views.menu import MenuView
 from controllers.player import PlayerController
 from controllers.tournament import TournamentController
-
+from controllers.report import ReportController
 
 class MainController:
     """Start the program and dispatch to the other controllers."""
@@ -10,6 +10,7 @@ class MainController:
         self.menu = MenuView()
         self.player_controller = PlayerController()
         self.tournament_controller = TournamentController()
+        self.report_controller = ReportController()
 
     def run(self):
         """Display the main menu until the user quits."""
@@ -19,10 +20,10 @@ class MainController:
                 self.tournament_controller.run()
             elif choice == "2":
                 self.player_controller.run()
+            elif choice in ("3"):
+                self.report_controller.run()
             elif choice == "4":
                 return
-            elif choice in ("3"):
-                print("bientôt disponible")
             else:
                 print("Choix invalide.")
 

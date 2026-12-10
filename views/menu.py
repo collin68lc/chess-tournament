@@ -5,7 +5,7 @@ class MenuView:
         """Display the options and return what the user typed."""
         print("1 - Gérer les tournois")
         print("2 - Gérer les joueurs")
-        print("3 - Afficher les rapports(bientôt disponible)")
+        print("3 - Afficher les rapports")
         print("4 - Quitter")
         return input("Votre choix : ")
 
