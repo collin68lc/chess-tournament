@@ -164,6 +164,13 @@ class Tournament:
     def __str__(self):
         """Return the tournament name and place."""
         return f"{self.name} ({self.location}) ({self.start_date})"
+    
+    def find_open_round(self):
+        """Return the last round without an end time, or None."""
+        for round_ in self.rounds:
+            if round_.end_time is None:
+                return round_
+        return None
 
 
 if __name__ == "__main__":

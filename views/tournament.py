@@ -5,8 +5,10 @@ class TournamentView:
         """Display the different choices in tournament menu."""
         print("1 - Créer un nouveau tournoi")
         print("2 - Inscrire un joueur")
-        print("3 - Retour")
-        return input("Votre choix : ")
+        print("3 - Lancer un tour")
+        print("4 - Terminer un tour")
+        print("5 - Retour")
+        return input("Votre choix : ").strip()
 
     def show_message(self, message):
         """Display a message to the user."""
@@ -30,7 +32,7 @@ class TournamentView:
         for number, item in enumerate(items, start=1):
             print(f"{number} - {item}")
         while True:
-            answer = input("Votre choix : ")
+            answer = input("Votre choix : ").strip()
             try:
                 number = int(answer)
             except ValueError:
@@ -40,7 +42,21 @@ class TournamentView:
                 return items[number - 1]
             print("Ce choix n'existe pas.")
 
+    def ask_result(self, match):
+        """Display a match and return the result chosen: "1", "2" or "3"."""
+        print(match)
+        print("1 - Joueur 1 vainqueur")
+        print("2 - Joueur 2 vainqueur")
+        print("3 - Match nul")
+        while True:
+            answer = input("Votre réponse : ").strip()
+            if answer in ("1", "2", "3"):
+                return answer
+            print("Ce choix n'existe pas.")
+
 
 if __name__ == "__main__":
     view = TournamentView()
     print(view.ask_choice(["Anna", "Ben", "Chloé"]))
+    view = TournamentView()
+    print(view.ask_result("Anna : 0, Ben : 0"))
